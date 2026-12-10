@@ -1,22 +1,24 @@
-# iPhoneMirror Alejandro Windows customization proposal
+# Propuesta de personalización de iPhoneMirror para Windows
 
-This repository hosts Alejandro's proposed Windows application changes for upstream review. It is a source patch against the official iPhoneMirror `v1.8.5-pre7` base. It is not an official release or a fork intended to replace the upstream project.
+Este repositorio reúne las mejoras propuestas por Alejandro para la aplicación de Windows, para que el equipo del proyecto original pueda revisarlas. El parche se basa en el código oficial de iPhoneMirror `v1.8.5-pre7`. No es una versión oficial ni pretende reemplazar el proyecto original.
 
-## Review files
+## Archivos para revisión
 
-- `iPhoneMirror-Alejandro-pre7.patch` — source-only patch, without generated binaries or personal installer scripts.
-- `PULL_REQUEST_DRAFT.md` — proposed title, summary, and validation limits.
-- `SHA256SUMS.txt` — integrity hash for the patch.
+- `iPhoneMirror-Alejandro-pre7.patch`: cambios de código fuente, sin DLL generadas ni scripts personales de empaquetado.
+- `PULL_REQUEST_DRAFT.md`: borrador de la propuesta y estado de validación.
+- `SHA256SUMS.txt`: suma SHA-256 del parche para comprobar su integridad.
 
-The complete Git bundle is available separately in the local delivery folder because it exceeds GitHub's normal per-file repository upload limit. Ask Alejandro for `iPhoneMirror-Alejandro-pre7.bundle` if full commit history is needed.
+El paquete Git completo está disponible en la carpeta local de entrega porque supera el límite habitual de carga por archivo de GitHub. El parche contiene el diff de código fuente para revisar las mejoras.
 
-## Main proposed changes
+## Mejoras propuestas
 
-Spanish localization for the main app and driver manager, device/capture recovery improvements, automatic mirroring and camera behaviors, a return frame for virtual camera, and optional JPEG screenshot export while retaining PNG as the default. The patch contains the full source diff for upstream review.
+Traducción al español de la aplicación y del administrador de controladores; recuperación de captura y reconexión de dispositivos; avisos sobre el estado del dispositivo; automatización de duplicación y cámara; imagen de “Ya vuelvo” para la cámara virtual; y exportación opcional de capturas JPEG, manteniendo PNG como predeterminado.
 
-## Build and validation status
+## Compilación y validación
 
-The managed WPF application and Driver Manager compile checks succeeded. The installer delivered to Alejandro packages the customized managed interface with the official pre7 native Core. Alejandro's additional native audio-clock fix remains source-only until rebuilt with MSVC; neither this patch nor the installer claims that fix is present in the distributed native DLL. Hardware validation remains needed.
+Las comprobaciones de compilación del código administrado de WPF y del administrador de controladores finalizaron. La comprobación de WPF usó un payload temporal de puente: no valida el comportamiento del paquete instalado. La compilación nativa con MSVC y las pruebas con un iPhone o iPad siguen pendientes.
 
-Upstream project: https://github.com/RayrenSX/iPhoneMirror
-License: GPL-3.0-only, subject to upstream and third-party notices.
+El instalador local usa el Core nativo oficial de pre7. La corrección local del reloj de audio no está incluida en ese DLL ni en el instalador hasta completar una compilación nativa. Se requiere validación en un dispositivo real antes de proponer esos cambios nativos al proyecto original.
+
+Proyecto original: https://github.com/RayrenSX/iPhoneMirror
+Licencia: GPL-3.0-only, sujeta a los avisos del proyecto original y de terceros.
