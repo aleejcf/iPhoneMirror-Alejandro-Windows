@@ -6,16 +6,16 @@ Añadir traducción al español y mejoras de fiabilidad de captura
 
 ## Descripción
 
-Esta propuesta traslada al código oficial de iPhoneMirror `v1.8.5-pre7` las personalizaciones de Alejandro para Windows, para que el equipo de mantenimiento pueda revisarlas.
+Esta propuesta lleva al código oficial de iPhoneMirror `v1.8.5-pre7` las personalizaciones de Alejandro para Windows, para que el equipo de mantenimiento las revise.
 
 Incluye:
 
 - Traducción al español de la aplicación y del administrador de controladores.
 - Duplicación automática, automatización de cámara, avisos sobre el estado del dispositivo e imagen de «Ya vuelvo» para la cámara virtual.
 - Gestión de propiedad de la fuente de captura y reconexión, incluidas mejoras para recuperar el flujo de audio.
-- Exportación opcional de capturas JPEG, sin cambiar PNG como formato predeterminado.
-- Cambios relacionados en el código fuente de la aplicación y del núcleo nativo.
+- Exportación opcional de capturas JPEG, manteniendo PNG como formato predeterminado.
+- Cambios relacionados en el código de la aplicación y del núcleo nativo.
 
-El parche no incluye DLL generadas ni scripts personales de empaquetado. Las comprobaciones de compilación administrada de WPF y del administrador de controladores finalizaron; el Core nativo también compiló con MSVC 19.44. La compilación de WPF usó un payload temporal de puente y no verifica el comportamiento del paquete instalado. La validación con un iPhone o iPad sigue pendiente.
+El parche no incluye DLL generadas ni scripts personales de empaquetado. La compilación de WPF y del administrador de controladores finalizó. El Core nativo también compiló con MSVC 19.44. La compilación de WPF usó un payload temporal de puente y no verifica el comportamiento del paquete instalado. La validación con un iPhone o iPad sigue pendiente.
 
-El instalador descargable usa el Core nativo oficial de pre7. La corrección local del reloj de audio sigue en el código fuente y no está incluida en el instalador hasta completar la validación con hardware.
+El instalador descargable actualizado conserva el Core nativo oficial de pre7. Los cambios del Core nativo personalizado quedan en el parche hasta resolver la decodificación y validar de nuevo con hardware.
