@@ -12,13 +12,13 @@ El paquete Git completo está disponible en la carpeta local de entrega porque s
 
 ## Mejoras propuestas
 
-Traducción al español de la aplicación y del administrador de controladores; recuperación de captura y reconexión de dispositivos; avisos sobre el estado del dispositivo; automatización de duplicación y cámara; imagen de “Ya vuelvo” para la cámara virtual; y exportación opcional de capturas JPEG, manteniendo PNG como predeterminado.
+Traducción al español de la aplicación y del administrador de controladores; recuperación de captura y reconexión de dispositivos; avisos sobre el estado del dispositivo; automatización de duplicación y cámara; imagen de «Ya vuelvo» para la cámara virtual; y exportación opcional de capturas JPEG, manteniendo PNG como predeterminado.
 
 ## Compilación y validación
 
-Las comprobaciones de compilación del código administrado de WPF y del administrador de controladores finalizaron. La comprobación de WPF usó un payload temporal de puente: no valida el comportamiento del paquete instalado. La compilación nativa con MSVC y las pruebas con un iPhone o iPad siguen pendientes.
+Las comprobaciones de compilación administrada de WPF y del administrador de controladores finalizaron. También se compiló el Core nativo con MSVC 19.44. La comprobación de WPF usó un payload temporal de puente, por lo que no valida el comportamiento del paquete instalado. La validación de captura con un iPhone o iPad sigue pendiente.
 
-El instalador local usa el Core nativo oficial de pre7. La corrección local del reloj de audio no está incluida en ese DLL ni en el instalador hasta completar una compilación nativa. Se requiere validación en un dispositivo real antes de proponer esos cambios nativos al proyecto original.
+El instalador local conserva el Core nativo oficial de pre7. La corrección local del reloj de audio está en el parche fuente, pero todavía no está incluida en ese instalador; requiere validación con un dispositivo real.
 
 Proyecto original: https://github.com/RayrenSX/iPhoneMirror
 Licencia: GPL-3.0-only, sujeta a los avisos del proyecto original y de terceros.
