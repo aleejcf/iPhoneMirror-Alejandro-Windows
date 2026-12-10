@@ -1,22 +1,26 @@
-# Pull request draft
+# Borrador de solicitud de incorporación (PR)
 
-## Title
-Add Spanish localization and capture reliability improvements
+## Título
 
-## Description
-This source proposal carries Alejandro's Windows application customizations onto the official iPhoneMirror `v1.8.5-pre7` source base for maintainer review.
+Añadir traducción al español y mejoras de fiabilidad de captura
 
-It includes:
-- Spanish localization for the main app and Driver Manager.
-- Automatic mirroring and camera automation, device health notices, and a virtual-camera “Be right back” frame.
-- Capture source ownership and reconnect handling, including audio-stream recovery changes.
-- Optional JPEG screenshot export while preserving PNG as the default.
-- Related application and native-core source updates.
+## Descripción
 
-The patch omits generated DLLs and personal packaging scripts. It is a proposal for review and requires a native build plus device validation in the upstream Windows build environment.
+Esta propuesta traslada al código oficial de iPhoneMirror `v1.8.5-pre7` las personalizaciones de Alejandro para Windows, para que el equipo de mantenimiento pueda revisarlas.
 
-## Validation and limitations
-- The WPF application and Driver Manager managed-code builds succeeded.
-- The WPF compile check used a temporary placeholder bridge payload; it does not verify package runtime behavior.
-- Native MSVC build and iPhone/iPad hardware validation remain outstanding.
-- The downloadable installer uses the official pre7 native Core. The local native audio-clock correction remains source-only until successfully rebuilt with MSVC.
+Incluye:
+
+- Traducción al español de la aplicación y del administrador de controladores.
+- Duplicación automática y automatización de cámara, avisos sobre el estado del dispositivo e imagen de “Ya vuelvo” para la cámara virtual.
+- Gestión de propiedad de la fuente de captura y reconexión, incluidas mejoras para recuperar el flujo de audio.
+- Exportación opcional de capturas JPEG, sin cambiar PNG como formato predeterminado.
+- Cambios relacionados en el código fuente de la aplicación y del núcleo nativo.
+
+El parche no incluye DLL generadas ni scripts personales de empaquetado. Es una propuesta para revisión; requiere compilación nativa y validación con un dispositivo en el entorno de desarrollo de Windows del proyecto original.
+
+## Validación y límites
+
+- Las comprobaciones de compilación del código administrado de WPF y del administrador de controladores finalizaron.
+- La comprobación de WPF usó un payload temporal de puente; no verifica el comportamiento del paquete instalado.
+- La compilación nativa con MSVC y la validación con iPhone o iPad siguen pendientes.
+- El instalador descargable usa el Core nativo oficial de pre7. La corrección local del reloj de audio sigue solo en el código fuente hasta compilarla correctamente con MSVC.
