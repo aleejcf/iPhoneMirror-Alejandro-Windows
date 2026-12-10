@@ -66,6 +66,121 @@ index bd5f4dd..ac65054 100644
  
  ### Send files and install an IPA
  
+diff --git a/installer/LEEME-Alejandro.txt b/installer/LEEME-Alejandro.txt
+new file mode 100644
+index 0000000..8250faf
+--- /dev/null
++++ b/installer/LEEME-Alejandro.txt
+@@ -0,0 +1,60 @@
++iPhoneMirror Alejandro 1.8.5-pre7.alejandro.1
++
++INSTALAR
++Ejecuta iPhoneMirror-Alejandro-Setup-1.8.5-pre7.alejandro.1-x64.exe.
++Se instala para tu usuario y crea un acceso directo. Incluye .NET 10;
++no necesitas instalar .NET ni copiar la carpeta C:\dev.
++Para otra computadora, copia el instalador completo y ejecútalo allí.
++Requiere Windows 10 versión 2004 o posterior / Windows 11 de 64 bits x64.
++No es compatible con macOS ni Windows ARM64.
++
++PORTABLE
++Extrae TODO el ZIP en una carpeta y abre iPhoneMirror.exe.
++Mantén juntos los archivos y subcarpetas. No ejecutes desde dentro del ZIP.
++
++IPHONE POR USB
++Conecta el iPhone, desbloquéalo y acepta Confiar en esta computadora.
++Si faltan los controladores de Apple, usa la configuración inicial o
++iPhoneMirror.Driver.exe incluido. La instalación de controladores puede
++pedir permisos de administrador. El instalador de esta edición no modifica
++automáticamente controladores ni registros de confianza de Apple.
++
++AIRPLAY
++Conecta ambos dispositivos a la misma red local. En el iPhone abre el
++Centro de control > Duplicar pantalla y selecciona el receptor de la app.
++Windows puede solicitar permiso de red para el receptor inalámbrico.
++
++PERSONALIZACIÓN
++Incluye español, acciones automáticas de duplicación/cámara/ventana OBS,
++monitoreo de batería y temperatura, tarjeta de ya regreso y ajustes
++personalizados del núcleo de captura y audio.
++Los ajustes están en %LOCALAPPDATA%\iPhoneMirror. No se transfieren claves
++de emparejamiento, identificadores del iPhone ni credenciales de transmisión.
++Para personalizar la tarjeta de pausa, coloca tu imagen como
++%LOCALAPPDATA%\iPhoneMirror\ya-regreso.png.
++La cámara virtual necesita Windows 11 y su registro puede pedir elevación.
++Algunas funciones de control requieren Modo de desarrollador y preparación
++adicional en el iPhone. La compatibilidad final depende del dispositivo/iOS.
++
++ACTUALIZACIONES
++Las actualizaciones de la app original están bloqueadas en esta edición
++para conservar las modificaciones. Actualiza usando un nuevo instalador
++de la edición Alejandro. Los componentes opcionales siguen usando sus
++mecanismos originales de descarga y verificación.
++
++PROCEDENCIA Y LIMITACIONES
++Proyecto original: RayrenSX/iPhoneMirror, licencia GPL-3.0-only.
++La interfaz se recompiló desde el código fuente modificado de Alejandro
++basado en v1.8.5-pre7; incluye español, automatizaciones, avisos de batería
++y temperatura, la tarjeta “Ya regreso” y exportación PNG/JPEG.
++Los componentes auxiliares y el núcleo USB/AirPlay corresponden a la
++publicación oficial v1.8.5-pre7. SHA-256 del núcleo incluido:
++a6841ddc13203090c7312e3c77bc27996fe6d0387fea4174eae5683837845815.
++La interfaz y el administrador de drivers se recompilaron con los cambios
++de Alejandro. El núcleo nativo personalizado sí se compiló con MSVC 19.44;
++en la prueba real con un iPhone 8 Plus (iOS 16.7.16) llegó a recibir video
++y audio, pero la decodificación se detuvo con el error -2107 de FFmpeg.
++Por eso este instalador conserva el núcleo oficial. El arreglo nativo de
++reloj y recuperación de audio queda en el parche fuente para revisión y
++no se incluye en esta entrega hasta completar su validación en hardware.
++Se conservan las licencias y avisos de terceros.
+diff --git a/installer/alejandro.iss b/installer/alejandro.iss
+new file mode 100644
+index 0000000..85052bb
+--- /dev/null
++++ b/installer/alejandro.iss
+@@ -0,0 +1,43 @@
++#ifndef PayloadDir
++  #error PayloadDir is required
++#endif
++#ifndef DeliveryDir
++  #error DeliveryDir is required
++#endif
++[Setup]
++AppId={{94A2BE85-EB11-422A-934E-42AE4CDD8AB8}
++AppName=iPhoneMirror Alejandro
++AppVersion=1.8.5-pre7.alejandro.1
++AppPublisher=Alejandro / RayrenSX (proyecto original)
++VersionInfoVersion=1.8.5.0
++DefaultDirName={localappdata}\Programs\iPhoneMirror Alejandro
++DefaultGroupName=iPhoneMirror Alejandro
++PrivilegesRequired=lowest
++ArchitecturesAllowed=x64os
++ArchitecturesInstallIn64BitMode=x64os
++MinVersion=10.0.19041
++OutputDir={#DeliveryDir}
++OutputBaseFilename=iPhoneMirror-Alejandro-Setup-1.8.5-pre7.alejandro.1-x64
++SetupIconFile=..\src\App\Assets\iPhoneMirror.ico
++UninstallDisplayIcon={app}\iPhoneMirror.exe
++LicenseFile=..\LICENSE
++WizardStyle=modern
++Compression=lzma2/normal
++SolidCompression=yes
++CloseApplications=yes
++CloseApplicationsFilter=iPhoneMirror.exe,iPhoneMirror.Driver.exe
++RestartApplications=no
++SetupLogging=yes
++[Languages]
++Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
++Name: "english"; MessagesFile: "compiler:Default.isl"
++[Tasks]
++Name: "desktopicon"; Description: "Crear acceso directo en el escritorio"; Flags: checkedonce
++[Files]
++Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
++[Icons]
++Name: "{group}\iPhoneMirror Alejandro"; Filename: "{app}\iPhoneMirror.exe"; WorkingDir: "{app}"
++Name: "{userdesktop}\iPhoneMirror Alejandro"; Filename: "{app}\iPhoneMirror.exe"; WorkingDir: "{app}"; Tasks: desktopicon
++Name: "{group}\Guía de uso"; Filename: "{app}\LEEME.txt"
++[Run]
++Filename: "{app}\iPhoneMirror.exe"; Description: "Abrir iPhoneMirror Alejandro"; Flags: nowait postinstall skipifsilent unchecked
 diff --git a/scripts/modo-transmision-usb.ps1 b/scripts/modo-transmision-usb.ps1
 new file mode 100644
 index 0000000..340176d
@@ -172,6 +287,61 @@ index 0000000..340176d
 +    Escribir "ERROR: $($_.Exception.Message)" Red
 +}
 +if ($Accion -ne 'Simular') { Start-Sleep -Seconds 6 }
+diff --git a/scripts/package_alejandro.ps1 b/scripts/package_alejandro.ps1
+new file mode 100644
+index 0000000..c8aefe0
+--- /dev/null
++++ b/scripts/package_alejandro.ps1
+@@ -0,0 +1,49 @@
++[CmdletBinding()]
++param(
++    [Parameter(Mandatory)][string]$DotnetPath,
++    [Parameter(Mandatory)][string]$BasePackageDirectory,
++    [Parameter(Mandatory)][string]$NativeCorePath,
++    [Parameter(Mandatory)][string]$InnoCompiler,
++    [Parameter(Mandatory)][string]$OutputDirectory
++)
++$ErrorActionPreference = 'Stop'
++$repo = Split-Path -Parent $PSScriptRoot
++$OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
++$BasePackageDirectory = [IO.Path]::GetFullPath($BasePackageDirectory)
++$NativeCorePath = [IO.Path]::GetFullPath($NativeCorePath)
++$DotnetPath = [IO.Path]::GetFullPath($DotnetPath)
++$InnoCompiler = [IO.Path]::GetFullPath($InnoCompiler)
++# Keep the selected core explicit. The pre7 upstream core is API-compatible with
++# the pre7 managed app, but does not contain Alejandro's local audio-clock fix.
++# A custom native rebuild must be verified on hardware before its SHA256 is added.
++$allowedCores = @(
++    'da3c9130c5d8852f006c27225d5475703401b3876f16bdfae9adec301b2605c7', # supplied
++    'db2caaf84c28d0b4c9ed3fa81ce99e718700bcd2181eb3fb5d08b51b103e0996', # verified microphone fix
++    'a6841ddc13203090c7312e3c77bc27996fe6d0387fea4174eae5683837845815'  # official pre7 API-compatible core
++)
++if ($allowedCores -notcontains (Get-FileHash -LiteralPath $NativeCorePath).Hash.ToLowerInvariant()) {
++    throw 'La biblioteca nativa no coincide con una compilación personalizada verificada.'
++}
++foreach ($required in 'iPhoneMirror.Driver.exe','tools\iUsbBridge.runtime.json','Wireless\iPhoneMirror.WirelessHost.exe') {
++    if (-not (Test-Path -LiteralPath (Join-Path $BasePackageDirectory $required))) { throw "Falta $required" }
++}
++$publish = Join-Path $repo 'outputs\alejandro-publish'
++$payload = Join-Path $OutputDirectory 'iPhoneMirror-Alejandro'
++if (Test-Path -LiteralPath $payload) { throw "Use una carpeta de entrega nueva: $payload" }
++New-Item -ItemType Directory -Force $publish,$payload | Out-Null
++& $DotnetPath publish (Join-Path $repo 'src\App\iPhoneMirror.App.csproj') -c Release -r win-x64 --self-contained true '-p:PublishSingleFile=false' "-p:UsbBridgeRoot=$(Join-Path $BasePackageDirectory 'tools')" -o $publish
++if ($LASTEXITCODE -ne 0) { throw 'Falló la compilación de la interfaz.' }
++$compiledVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $publish 'iPhoneMirror.dll')).ProductVersion
++if ($compiledVersion -notlike '1.8.5-pre7.alejandro.1*') {
++    throw "Se detectaron resultados antiguos ($compiledVersion). Extraiga las fuentes en una carpeta nueva, sin bin/obj, y repita."
++}
++Copy-Item (Join-Path $BasePackageDirectory '*') $payload -Recurse -Force
++Copy-Item (Join-Path $publish '*') $payload -Recurse -Force
++Copy-Item $NativeCorePath (Join-Path $payload 'iPhoneMirror.Core.dll') -Force
++Copy-Item (Join-Path $repo 'installer\LEEME-Alejandro.txt') (Join-Path $payload 'LEEME.txt')
++& $InnoCompiler "/DPayloadDir=$payload" "/DDeliveryDir=$OutputDirectory" (Join-Path $repo 'installer\alejandro.iss')
++if ($LASTEXITCODE -ne 0) { throw 'Falló la creación del instalador.' }
++Compress-Archive -LiteralPath $payload -DestinationPath (Join-Path $OutputDirectory 'iPhoneMirror-Alejandro-Portable-x64.zip') -CompressionLevel Optimal
++Get-ChildItem -LiteralPath $OutputDirectory -File | Where-Object Extension -in '.zip','.exe' | ForEach-Object {
++    '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName).Hash.ToLowerInvariant(), $_.Name
++} | Set-Content -LiteralPath (Join-Path $OutputDirectory 'SHA256SUMS.txt') -Encoding utf8
 diff --git a/src/App.Logic.Tests/IPhoneMirror.App.Logic.Tests.csproj b/src/App.Logic.Tests/IPhoneMirror.App.Logic.Tests.csproj
 index de3b464..adb0278 100644
 --- a/src/App.Logic.Tests/IPhoneMirror.App.Logic.Tests.csproj
@@ -2502,7 +2672,7 @@ index 6967294..d5f393d 100644
                                          </ComboBox>
                                          <TextBlock Text="{DynamicResource ThemeTitle}" Style="{StaticResource DetailLabel}" Margin="0,10,0,5"/>
 diff --git a/src/App/MainWindow.xaml.cs b/src/App/MainWindow.xaml.cs
-index 55e9eaa..7a83e91 100644
+index 55e9eaa..7b59979 100644
 --- a/src/App/MainWindow.xaml.cs
 +++ b/src/App/MainWindow.xaml.cs
 @@ -6408,6 +6408,8 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
@@ -2514,7 +2684,19 @@ index 55e9eaa..7a83e91 100644
          if (_projectionSettingsWindow is not null &&
              DeviceViewModel.UdidEquals(_projectionSettingsUdid, udid) &&
              _projectionSettingsSessionHandle != sessionHandle)
-@@ -7763,7 +7765,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
+@@ -7283,8 +7285,10 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
+         // dialog here blocks that task until its startup deadline expires.
+         // Cover both cold shortcut startup and requests forwarded to an
+         // already running workspace; setup remains available from its UI.
++        // First-run setup has its own profile-binding step and may run before
++        // this window is shown, so do not open an owner-bound prompt there.
+         if ((Application.Current as App)?.LaunchOptions.Enabled == true ||
+-            _compactLaunchGate.CurrentCount == 0)
++            _compactLaunchGate.CurrentCount == 0 || _viewModel.SetupActive)
+             return;
+         if (device.IsMediaCast || string.IsNullOrWhiteSpace(device.Udid) ||
+             !_deviceProfileGuidanceShown.Add(device.Udid)) return;
+@@ -7763,7 +7767,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
      private Task CaptureScreenshotAsync()
      {
          if (_mediaCastActive && _viewModel.IsMediaCastSelected)
@@ -2523,7 +2705,7 @@ index 55e9eaa..7a83e91 100644
          return SaveScreenshotAsync(path => Task.Run(() => _viewModel.CaptureScreenshot(path)), "device");
      }
  
-@@ -7780,15 +7782,18 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
+@@ -7780,15 +7784,18 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
              var dialog = new SaveFileDialog
              {
                  Title = LocalizationService.Get("ScreenshotSaveTitle"),
@@ -4438,6 +4620,70 @@ index bb76b73..8ab2bf5 100644
          _clipboardSyncState?.Stop();
          _shutdownCancellation.Cancel();
          _reverseBindings.ProfilesChanged -= QueueDeviceCardRefresh;
+diff --git a/src/App/Windows/AppPromptWindow.xaml.cs b/src/App/Windows/AppPromptWindow.xaml.cs
+index 1dc6916..0081ee3 100644
+--- a/src/App/Windows/AppPromptWindow.xaml.cs
++++ b/src/App/Windows/AppPromptWindow.xaml.cs
+@@ -53,28 +53,22 @@ public partial class AppPromptWindow : IPhoneMirror.UI.Controls.RoundedWindow, I
+     }
+ 
+     internal static bool Confirm(string title, string body, Window? owner = null) =>
+-        new AppPromptWindow(title, body, true) { Owner = owner ?? Application.Current.MainWindow }
+-            .ShowDialog() == true;
++        CreateModal(title, body, true, owner).ShowDialog() == true;
+ 
+     internal static void Inform(string title, string body, Window? owner = null) =>
+-        new AppPromptWindow(title, body, false) { Owner = owner ?? Application.Current.MainWindow }
+-            .ShowDialog();
++        CreateModal(title, body, false, owner).ShowDialog();
+ 
+     internal static bool ConfirmDestructive(string title, string body, string confirmText, Window owner) =>
+-        new AppPromptWindow(title, body, true, confirmText: confirmText, destructive: true)
+-            { Owner = owner }.ShowDialog() == true;
++        CreateModal(title, body, true, owner, confirmText: confirmText, destructive: true)
++            .ShowDialog() == true;
+ 
+     internal static void Warn(string title, string body, Window owner) =>
+-        new AppPromptWindow(title, body, false, tone: StatusTone.Warning)
+-            { Owner = owner }.ShowDialog();
++        CreateModal(title, body, false, owner, tone: StatusTone.Warning).ShowDialog();
+ 
+     internal static void InformThen(string title, string body, Func<Task> afterShown)
+     {
+         ArgumentNullException.ThrowIfNull(afterShown);
+-        var prompt = new AppPromptWindow(title, body, false)
+-        {
+-            Owner = Application.Current.MainWindow,
+-        };
++        var prompt = CreateModal(title, body, false);
+         var started = false;
+         prompt.ContentRendered += async (_, _) =>
+         {
+@@ -121,11 +115,22 @@ public partial class AppPromptWindow : IPhoneMirror.UI.Controls.RoundedWindow, I
+     private static void ShowDeveloperPreview(Window owner, string title,
+         string body, bool showCancel)
+     {
+-        var prompt = new AppPromptWindow(title, body, showCancel,
+-            previewOnly: true) { Owner = owner };
++        var prompt = CreateModal(title, body, showCancel, owner,
++            previewOnly: true);
+         prompt.Show();
+     }
+ 
++    private static AppPromptWindow CreateModal(string title, string body, bool showCancel,
++        Window? owner = null, bool previewOnly = false, string? confirmText = null,
++        bool destructive = false, StatusTone tone = StatusTone.Info)
++    {
++        var prompt = new AppPromptWindow(title, body, showCancel, previewOnly,
++            confirmText, destructive, tone);
++        var effectiveOwner = owner ?? Application.Current?.MainWindow;
++        if (effectiveOwner is { IsVisible: true }) prompt.Owner = effectiveOwner;
++        return prompt;
++    }
++
+     private void OnConfirmClick(object sender, RoutedEventArgs e) => Complete(true);
+     private void OnCancelClick(object sender, RoutedEventArgs e) => Complete(false);
+ 
 diff --git a/src/App/Windows/DeviceBindingWindow.xaml b/src/App/Windows/DeviceBindingWindow.xaml
 index ff0aac9..917f6d5 100644
 --- a/src/App/Windows/DeviceBindingWindow.xaml
